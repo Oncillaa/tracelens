@@ -160,3 +160,48 @@ test("nested payload limit masks deep content, no unsafe numeric ID is rounded s
   assert.throws(() => parseLog('{"id":99999999999999999999}'), /precision/);
   assert.throws(() => parseLog('{"count":1e500}'), /precision/);
 });
+test("flattened HTTP header paths mask exact sensitive final segments without masking metadata counters", () => {
+  const row = {
+    "http.request.header.cookie": ["session=SYNTHETIC_COOKIE_VALUE"],
+    "request.headers.authorization": "Digest SYNTHETIC_DIGEST_VALUE",
+    "request/headers/Proxy-Authorization": "Negotiate SYNTHETIC_PROXY_VALUE",
+    "http.response.headers[Set-Cookie]": { value: "SYNTHETIC_RESPONSE_COOKIE" },
+    "request.headers.cookie_count": 3,
+    "request.headers.authorization_status": "ok",
+  };
+  const rows = parseLog(JSON.stringify(row));
+  assert.equal(rows[0].masked, 4);
+  for (const key of Object.keys(row).slice(0, 4))
+    assert.equal(rows[0].value[key], MASK);
+  assert.equal(rows[0].value["request.headers.cookie_count"], 3);
+  assert.equal(rows[0].value["request.headers.authorization_status"], "ok");
+  assert.doesNotMatch(JSON.stringify(rows), /synthetic/i);
+  assert.doesNotMatch(exportRows(rows, new Set([1])), /synthetic/i);
+  assert.deepEqual(filterRows(rows, { query: "SYNTHETIC_" }), []);
+});
+test("HTTP header-name/value pairs redact values before search/export, including arrays and reversed field order", () => {
+  const row = {
+    headers: [
+      { name: "Cookie", value: "session=SYNTHETIC_LIST_COOKIE" },
+      { Value: ["Digest SYNTHETIC_LIST_AUTH"], Name: "AUTHORIZATION" },
+      { name: "X-Api-Key", value: "SYNTHETIC_LIST_API" },
+      { name: "Content-Type", value: "application/json" },
+    ],
+    "http.response.headers": [
+      { name: "Set-Cookie", value: "SYNTHETIC_LIST_RESPONSE" },
+    ],
+    metadata: { name: "Cookie", value: "example label" },
+  };
+  const rows = parseLog(JSON.stringify(row));
+  const [rec] = rows;
+  assert.equal(rec.masked, 4);
+  assert.equal(rec.value.headers[0].value, MASK);
+  assert.equal(rec.value.headers[1].Value, MASK);
+  assert.equal(rec.value.headers[2].value, MASK);
+  assert.equal(rec.value.headers[3].value, "application/json");
+  assert.equal(rec.value["http.response.headers"][0].value, MASK);
+  assert.equal(rec.value.metadata.value, "example label");
+  assert.doesNotMatch(JSON.stringify(rec), /synthetic/i);
+  assert.doesNotMatch(exportRows(rows, new Set([1])), /synthetic/i);
+  assert.equal(filterRows(rows, { query: "SYNTHETIC_" }).length, 0);
+});

@@ -22,10 +22,28 @@ const sensitive = new Set(
     .split(" "),
 );
 const normalKey = (key) => key.toLowerCase().replace(/[^a-z0-9]/g, "");
+// Separate namespace/path components before normalization. Do not mask an
+// unrelated suffix such as "cookie_count" or "authorization_status".
+const finalSegment = (key) =>
+  normalKey(
+    key
+      .split(/[.\/\[\]]+/)
+      .filter(Boolean)
+      .at(-1) ?? key,
+  );
+const sensitiveHeaders = new Set([
+  "authorization",
+  "proxyauthorization",
+  "cookie",
+  "setcookie",
+]);
+const headerContainer = (key) =>
+  ["header", "headers"].includes(finalSegment(key));
 const secretKey = (key) => {
   const name = normalKey(key);
   return (
     sensitive.has(name) ||
+    sensitiveHeaders.has(finalSegment(key)) ||
     /(?:password|passwd|secret|token|apikey|privatekey)$/.test(name)
   );
 };
@@ -40,7 +58,7 @@ export function maskText(s) {
   if (m) s = s.slice(0, m.index + m[0].length) + " " + MASK;
   return s.replace(bearer, MASK).replace(addr, MASK);
 }
-function mask(value, stats, depth = 0) {
+function mask(value, stats, depth = 0, underHeaders = false) {
   if (typeof value === "string") {
     const cleaned = maskText(value);
     if (cleaned !== value) stats.masked++;
@@ -59,13 +77,31 @@ function mask(value, stats, depth = 0) {
     stats.masked++;
     return "[depth limit]";
   }
-  if (Array.isArray(value)) return value.map((v) => mask(v, stats, depth + 1));
+  if (Array.isArray(value))
+    return value.map((v) => mask(v, stats, depth + 1, underHeaders));
   const result = Object.create(null);
-  for (const [key, val] of Object.entries(value)) {
-    if (secretKey(key)) {
+  const entries = Object.entries(value);
+  // Some HTTP loggers represent headers as {name, value} entries instead of
+  // a map. Classify the pair before processing any fields, regardless of order.
+  const sensitivePair =
+    underHeaders &&
+    entries.some(
+      ([key, val]) =>
+        normalKey(key) === "name" &&
+        typeof val === "string" &&
+        secretKey(val.trim()),
+    );
+  for (const [key, val] of entries) {
+    if (secretKey(key) || (sensitivePair && normalKey(key) === "value")) {
       result[key] = MASK;
       stats.masked++;
-    } else result[key] = mask(val, stats, depth + 1);
+    } else
+      result[key] = mask(
+        val,
+        stats,
+        depth + 1,
+        underHeaders || headerContainer(key),
+      );
   }
   return result;
 }

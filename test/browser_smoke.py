@@ -36,7 +36,7 @@ def main():
         expect(page.locator("#unzoom")).to_be_visible()
         page.locator("#unzoom").click()
 
-        lines = ['{"level":"warn","message":"sample event","authorization":"FAKE_VALUE","email":"a@example.invalid"}',
+        lines = ['{"level":"warn","message":"sample event","authorization":"FAKE_VALUE","email":"a@example.invalid","http.request.header.cookie":["session=FAKE_FLAT_COOKIE"],"headers":[{"name":"Cookie","value":"session=FAKE_PAIR_COOKIE"}]}',
                  'INFO no issue', '{"level":"error","message":"database delayed"}']
         page.locator("#paste").click()
         page.locator("#pasted").fill("\n".join(lines))
@@ -45,6 +45,8 @@ def main():
         page.get_by_role("button", name="Inspect line 1:", exact=False).click()
         expect(page.locator(".json")).to_contain_text("[redacted]")
         expect(page.locator(".json")).not_to_contain_text("FAKE_VALUE")
+        expect(page.locator(".json")).not_to_contain_text("FAKE_FLAT_COOKIE")
+        expect(page.locator(".json")).not_to_contain_text("FAKE_PAIR_COOKIE")
         page.get_by_role("checkbox", name="Select line 1", exact=True).check()
         page.locator("#search").fill("database")
         expect(page.locator(".row")).to_have_count(1)
@@ -52,6 +54,7 @@ def main():
         with page.expect_download() as downloaded: page.locator("#export").click()
         saved = Path(downloaded.value.path()).read_text()
         assert len(saved.splitlines()) == 2 and "FAKE_VALUE" not in saved and "example.invalid" not in saved
+        assert "FAKE_FLAT_COOKIE" not in saved and "FAKE_PAIR_COOKIE" not in saved
         assert [x["level"] for x in map(json.loads, saved.splitlines())] == ["warn", "error"]
         page.locator("#file").set_input_files({"name":"pagination.log","mimeType":"text/plain","buffer":b"INFO sample log\n"*110})
         expect(page.locator("#count")).to_have_text("110")
