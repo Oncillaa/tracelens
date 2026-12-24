@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Inspect, filter and redact a local application log without uploading it."
+    />
+    <title>TraceLens · Local log workbench</title>
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/app.mjs"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <div class="brand">
+          <img src="./mark.svg" alt="" width="31" height="31" />TraceLens
+        </div>
+        <span class="pipe"></span><span class="top-label">Workbench</span
+        ><span class="local"><i></i> Local session</span>
+      </div>
+    </header>
+    <main>
+      <section class="heading">
+        <div>
+          <p class="eyebrow">01 / EVENT WORKSPACE</p>
+          <h1>Log inspector<span>.</span></h1>
+          <p class="lead">Follow an incident from first signal to recovery.</p>
+        </div>
+        <div class="actions">
+          <button id="paste">Paste text</button
+          ><button class="primary" id="open">
+            <span aria-hidden="true">＋</span> Open log</button
+          ><input
+            id="file"
+            type="file"
+            accept=".jsonl,.ndjson,.log,.txt,.json,text/*"
+            hidden
+          />
+        </div>
+      </section>
+      <div id="session">
+        <div>
+          <span class="source-icon" aria-hidden="true">≋</span
+          ><strong id="filename">rollout.jsonl</strong
+          ><span id="sample-tag" class="tag">SYNTHETIC SAMPLE</span>
+        </div>
+        <div class="session-actions">
+          <span class="meta">Drop a file anywhere</span
+          ><button class="link" id="demo">Reload demo</button
+          ><button
+            class="link"
+            id="clear"
+            title="Remove every imported record from the workspace"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+      <p class="notice" id="notice" role="status" hidden></p>
+      <section class="metrics" aria-label="Dataset summary">
+        <div>
+          <span>EVENTS</span><strong id="count">0</strong
+          ><small>nonempty lines</small>
+        </div>
+        <div>
+          <span>ERRORS</span><strong id="errors">0</strong
+          ><small>error + fatal</small>
+        </div>
+        <div>
+          <span>SERVICES</span><strong id="sources">0</strong
+          ><small>named sources</small>
+        </div>
+        <div>
+          <span>MASKED</span><strong id="masked">0</strong
+          ><small>fields or strings</small>
+        </div>
+      </section>
+      <section class="chart-panel">
+        <div class="section-title">
+          <h2>Activity</h2>
+          <span id="span" class="meta"></span>
+        </div>
+        <div class="chart-meta">
+          <span
+            ><i class="swatch"></i>Events <i class="swatch heat"></i>Contains
+            error</span
+          ><button class="link" id="unzoom" hidden>Clear time filter ×</button>
+        </div>
+        <div id="chart" aria-label="Timeline; choose a bucket to filter"></div>
+        <div class="axis">
+          <span id="axis-start"></span><span id="axis-end"></span>
+        </div>
+      </section>
+      <section class="work">
+        <div class="events">
+          <div class="section-title">
+            <h2>Event stream</h2>
+            <span id="matched" class="meta"></span>
+          </div>
+          <div class="filters">
+            <label class="sr" for="search">Search masked records</label
+            ><input
+              id="search"
+              type="search"
+              placeholder="Search events or fields…"
+            /><label class="sr" for="level">Level</label
+            ><select id="level">
+              <option value="">All levels</option></select
+            ><label class="sr" for="source">Service</label
+            ><select id="source">
+              <option value="">All services</option>
+            </select>
+          </div>
+          <div class="event-label">
+            <label
+              ><input
+                type="checkbox"
+                id="select-page"
+                aria-label="Select this page"
+              />
+              <span>TIME · UTC</span></label
+            ><span>EVENT</span>
+          </div>
+          <div id="rows"></div>
+          <div class="pager">
+            <button class="link" id="prev" aria-label="Previous page">
+              ← Prev</button
+            ><span id="page" class="meta"></span
+            ><button class="link" id="next" aria-label="Next page">
+              Next →
+            </button>
+          </div>
+          <div class="selection">
+            <span id="selection">0 selected</span
+            ><button class="link" id="deselect">Clear selection</button
+            ><button id="export" disabled>Export JSONL ↓</button>
+          </div>
+        </div>
+        <aside class="inspector">
+          <div class="section-title">
+            <h2>Record</h2>
+            <span id="line" class="meta"></span>
+          </div>
+          <div id="details"></div>
+          <p class="privacy">
+            <strong>Redacted locally.</strong> Known secrets are masked before
+            display and export. Review unusual fields and free text before
+            sharing.
+          </p>
+        </aside>
+      </section>
+      <footer>
+        <span>TRACELENS / LOCAL WORKBENCH</span
+        ><span>No uploads · No saved history</span>
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <form method="dialog">
+        <div class="section-title">
+          <h2>Paste log text</h2>
+          <button class="link" value="cancel" aria-label="Close dialog">
+            Close ×
+          </button>
+        </div>
+        <label for="pasted"
+          >One JSON event or text entry per line. Replaces the current
+          file.</label
+        ><textarea
+          id="pasted"
+          spellcheck="false"
+          placeholder='{"level":"info","message":"service ready"}'
+        ></textarea>
+        <p class="meta">Up to 5 MiB · 20,000 nonempty lines</p>
+        <button id="inspect" type="button" class="primary">Inspect text</button>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{"timestamp":"2026-02-18T14:32:00.000Z","level":"info","service":"release","message":"Deployment window opened"}
+{"timestamp":"2026-02-18T14:32:04.000Z","level":"debug","service":"build","message":"Manifest read from local cache"}
+{"timestamp":"2026-02-18T14:32:09.000Z","level":"info","service":"release","message":"Container image staged"}
+{"timestamp":"2026-02-18T14:32:15.000Z","level":"info","service":"api","message":"Readiness probe passed"}
+{"timestamp":"2026-02-18T14:32:18.000Z","level":"info","service":"worker","message":"Queue consumer attached"}
+{"timestamp":"2026-02-18T14:32:26.000Z","level":"debug","service":"api","message":"Feature map loaded"}
+{"timestamp":"2026-02-18T14:32:31.000Z","level":"info","service":"worker","message":"Batch 01 accepted"}
+{"timestamp":"2026-02-18T14:32:34.000Z","level":"warn","service":"worker","message":"Queue lag exceeded 200 ms"}
+{"timestamp":"2026-02-18T14:32:36.000Z","level":"warn","service":"worker","message":"Retry scheduled for batch 02"}
+{"timestamp":"2026-02-18T14:32:37.000Z","level":"error","service":"cache","message":"Read deadline exceeded"}
+{"timestamp":"2026-02-18T14:32:38.000Z","level":"error","service":"worker","message":"Batch 02 paused: cache unavailable"}
+{"timestamp":"2026-02-18T14:32:39.000Z","level":"error","service":"api","message":"Readiness probe timed out"}
+{"timestamp":"2026-02-18T14:32:41.000Z","level":"warn","service":"release","message":"Rollout held at 20 percent"}
+{"timestamp":"2026-02-18T14:32:43.000Z","level":"debug","service":"cache","message":"Checking replica health"}
+{"timestamp":"2026-02-18T14:32:47.000Z","level":"info","service":"cache","message":"Replica promoted"}
+{"timestamp":"2026-02-18T14:32:54.000Z","level":"info","service":"worker","message":"Batch 02 resumed"}
+{"timestamp":"2026-02-18T14:33:01.000Z","level":"debug","service":"api","message":"Sample request traced","request":{"method":"GET","path":"/ready","authorization":"DEMO_VALUE_ONLY","email":"demo@example.invalid"}}
+{"timestamp":"2026-02-18T14:33:03.000Z","level":"info","service":"api","message":"Readiness probe passed"}
+{"timestamp":"2026-02-18T14:33:10.000Z","level":"info","service":"release","message":"Traffic restored"}
+{"timestamp":"2026-02-18T14:33:14.000Z","level":"info","service":"release","message":"Deployment window closed"}

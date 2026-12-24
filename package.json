@@ -1,0 +1,15 @@
+{
+  "name": "tracelens-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An offline-first, dependency-free workbench for inspecting local logs",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}
