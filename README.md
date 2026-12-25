@@ -1,4 +1,4 @@
-![Oncilla Midnight • tracelens](docs/header.svg)
+![TraceLens — Oncilla Digital Archive, illustrative cover](docs/brand/cover.jpg)
 
 **[Live browser app](https://oncillaa.github.io/tracelens/index.html)** · **[Download release v1.0.0](https://github.com/Oncillaa/tracelens/releases/tag/v1.0.0)** · [CI tests](https://github.com/Oncillaa/tracelens/actions/workflows/test.yml)
 
