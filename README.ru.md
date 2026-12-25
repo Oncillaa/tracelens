@@ -1,5 +1,7 @@
 ![Oncilla Midnight • tracelens](docs/header.svg)
 
+**[Рабочее приложение в браузере](https://oncillaa.github.io/tracelens/index.html)** · **[Скачать релиз v1.0.0](https://github.com/Oncillaa/tracelens/releases/tag/v1.0.0)** · [Автоматические тесты](https://github.com/Oncillaa/tracelens/actions/workflows/test.yml)
+
 # TraceLens
 
 Локальный просмотрщик логов: открываешь JSONL или обычный текст, находишь момент сбоя на шкале времени и выгружаешь только отмеченные строки. Не требует аккаунта, API-ключа, сборки, AI или установки npm-пакетов.
