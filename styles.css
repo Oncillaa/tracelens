@@ -1,12 +1,12 @@
 :root {
   color-scheme: dark;
-  --base: #0a1018;
-  --panel: #101924;
-  --deep: #0d141e;
-  --line: #253244;
+  --base: #0a0e16;
+  --panel: #121c2d;
+  --deep: #101827;
+  --line: #29384e;
   --text: #e6edf7;
-  --muted: #9cacc0;
-  --blue: #a5d5ff;
+  --muted: #a7b8cc;
+  --blue: #59a5fa;
   --amber: #e2b16d;
   --red: #f0a495;
   --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
@@ -41,7 +41,7 @@ select,
 textarea {
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: #172231;
+  background: #17263a;
 }
 button {
   padding: 8px 13px;
@@ -71,12 +71,12 @@ input[type="checkbox"] {
   cursor: pointer;
 }
 .primary {
-  color: #0a1a2c;
+  color: #091422;
   background: var(--blue);
   border-color: var(--blue);
 }
 .primary:hover:not(:disabled) {
-  background: #c9e6ff;
+  background: #a7d2ff;
   color: #081522;
 }
 .link {
@@ -95,7 +95,7 @@ input[type="checkbox"] {
 }
 .top-inner,
 main {
-  max-width: 1230px;
+  max-width: 1300px;
   margin: auto;
   padding-inline: 32px;
 }
@@ -148,7 +148,7 @@ main {
   justify-content: space-between;
   align-items: flex-end;
   gap: 14px;
-  padding: 35px 0 25px;
+  padding: 29px 0 24px;
 }
 .eyebrow,
 .metrics span,
@@ -167,7 +167,7 @@ footer,
   margin: 0 0 9px;
 }
 .heading h1 {
-  font-size: clamp(34px, 4.7vw, 57px);
+  font-size: clamp(34px, 4.7vw, 53px);
   font-weight: 620;
   letter-spacing: -0.069em;
   line-height: 1.03;
@@ -203,7 +203,7 @@ footer,
 .events,
 .inspector {
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 7px;
   background: var(--panel);
 }
 #session {
@@ -213,7 +213,7 @@ footer,
   align-items: center;
   gap: 12px;
   padding: 7px 15px;
-  background: #111b26;
+  background: #131e30;
 }
 #session > div:first-child {
   display: flex;
@@ -314,7 +314,7 @@ footer,
   padding: 0;
 }
 .swatch {
-  background: #75addb;
+  background: #59a5fa;
   border-radius: 1px;
   width: 7px;
   height: 7px;
@@ -325,7 +325,7 @@ footer,
 }
 #chart {
   display: flex;
-  height: 52px;
+  height: 66px;
   align-items: stretch;
   gap: 3px;
   background: repeating-linear-gradient(
@@ -379,7 +379,7 @@ footer,
 .filters input,
 .filters select,
 textarea {
-  background: #0b131d;
+  background: #0c1421;
   border-color: #304053;
   font-size: 13px;
   padding: 7px 8px;
@@ -403,7 +403,7 @@ textarea {
   font: 10px var(--mono);
   color: var(--muted);
   letter-spacing: 0.6px;
-  background: #131f2d;
+  background: #162238;
   min-height: 33px;
   border-block: 1px solid var(--line);
 }
@@ -419,11 +419,11 @@ textarea {
 }
 .row {
   min-height: 39px;
-  border-bottom: 1px solid #202c3b;
+  border-bottom: 1px solid #26354a;
 }
 .row.active {
   box-shadow: inset 2px 0 var(--blue);
-  background: #192838;
+  background: #20334c;
 }
 .stamp {
   font: 11px var(--mono);
@@ -522,7 +522,7 @@ textarea {
   margin: 15px 0 0;
   padding: 12px;
   border-radius: 5px;
-  background: #0a121b;
+  background: #0b1321;
   color: #b7d5e9;
   font: 12px/1.6 var(--mono);
   overflow: auto;
@@ -717,4 +717,34 @@ textarea {
   .chart-panel #chart {
     gap: 2px;
   }
+}
+
+/* Midnight visual system: restrained panel hierarchy, accessible focus and status. */
+.brand {font-weight: 760}
+.top {background:#0d1420}
+.top-label {letter-spacing:.01em}
+.metrics strong {font-variant-numeric:tabular-nums}
+.metrics #errors {color:var(--red)}
+.metrics #masked {color:var(--blue)}
+.metrics small {color:#b3c2d5}
+.chart-panel {border-top:2px solid #31547c}
+.chart-panel .section-title h2, .events .section-title h2, .inspector .section-title h2 {font-weight:680;letter-spacing:-.3px}
+.chart-meta .swatch {background:#59a5fa}
+.chart-meta .swatch.heat {background:var(--red)}
+.row.active .rec {color:#f2f7ff}
+.row.active .stamp {color:#d8eaff}
+.json {border:1px solid #273951}
+.record-nav {display:none}
+@media (max-width:680px) {
+  .record-nav {display:inline-flex;align-items:center;margin-right:8px;min-height:38px}
+  .actions {width:100%}
+  .actions button {flex:1}
+  #chart {height:48px}
+  .top-inner {gap:10px}
+  .brand {font-size:18px}
+  .local {font-size:10px}
+  .event-label,.row {grid-template-columns:89px minmax(0,1fr)}
+  .rec .badge {font-size:9px}
+  .filters select {max-width:34%}
+  .selection #export {min-height:40px}
 }

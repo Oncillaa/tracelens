@@ -1,10 +1,14 @@
+![Oncilla Midnight • tracelens](docs/header.svg)
+
 # TraceLens
 
 Trace a small incident in a local log file without uploading it. Drop a JSONL or text file, narrow the timeline to the failure, then export only the lines you checked. No API key, account, model, build, or npm install.
 
 [Русское описание](README.ru.md) · [Synthetic example](examples/rollout.jsonl)
 
-![TraceLens inspecting the sample rollout in Chromium](docs/workbench.png)
+![TraceLens in a real Chromium session, loaded with the synthetic rollout](docs/workbench.png)
+
+**Screenshots:** [Filtered investigation and selected export (desktop)](docs/investigation.png) · [Mobile investigation](docs/mobile.png). These are actual runs with the bundled synthetic data, not design mockups.
 
 ## Run
 
@@ -20,7 +24,7 @@ Open **http://127.0.0.1:4173**. The server binds to loopback only and serves a f
 
 1. The welcome dataset is a fictional rollout with 20 events. The activity chart shows a burst of errors around **14:32:37 UTC**.
 2. Select **ERROR** under the level filter. Three events remain. Open the **cache** event and inspect its fields.
-3. Tick the event, return to **All levels**, and search for `replica promoted`. Tick the recovery event. Selection survives filter and page changes.
+3. Tick the event, return to **All levels**, and search for `replica promoted`. Tick the recovery event. Selection survives filter and page changes. On a narrow screen, tapping an event opens its Record panel; use **← Events** to return to the focused event.
 4. Choose **Export JSONL**. The output contains those two masked events in original file order, not the whole log.
 
 To use your own data, choose **Open log**, drop one file, or **Paste text**. These replace the current dataset and clear its selection. To focus a time interval, click a nonempty chart bucket; use **Clear time filter** to undo. UTC timestamps, levels, services and literal case-insensitive search can be combined.

@@ -73,6 +73,9 @@ def main():
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "mobile overflow"
         page.locator(".rec").first.click()
         expect(page.locator("#line")).to_have_text("LINE 1")
+        expect(page.locator(".rec[aria-current=true]")).to_have_count(1)
+        page.locator("#back-to-stream").click()
+        assert page.evaluate('document.activeElement.classList.contains("rec")')
         assert not errors, errors
         assert all(url.startswith("blob:") for url in requests[initial:]), requests[initial:]
         assert all(urlsplit(url).hostname in ("127.0.0.1","localhost","::1") for url in requests[:initial])

@@ -26,6 +26,13 @@ let rows = [],
   version = 0,
   searchTimer;
 for (const l of levels) $("level").add(new Option(l.toUpperCase(), l));
+$("back-to-stream").onclick = () => {
+  const active = $("rows").querySelector(".active .rec");
+  if (active) {
+    active.focus({preventScroll:true});
+    active.scrollIntoView({block:"center"});
+  } else $("search").focus();
+};
 function note(s) {
   $("notice").hidden = !s;
   $("notice").textContent = s;
@@ -112,7 +119,7 @@ function chart(rows) {
       width: 30,
       height: h,
       rx: 1,
-      fill: b.errors ? "#eda490" : b.total ? "#75addb" : "#354357",
+      fill: b.errors ? "#eda490" : b.total ? "#59a5fa" : "#354357",
     }))
       rect.setAttribute(k, v);
     svg.append(rect);
@@ -206,15 +213,19 @@ function render() {
         ", " +
         r.message.slice(0, 100),
     );
+    b.setAttribute("aria-current", String(focus === r.line));
     b.append(
       el("span", "badge " + r.level, r.level),
       el("span", "ellipsis", r.message.slice(0, 300)),
     );
     b.onclick = () => {
       focus = r.line;
-      for (const old of host.querySelectorAll(".active"))
+      for (const old of host.querySelectorAll(".active")) {
         old.classList.remove("active");
+        old.querySelector(".rec").setAttribute("aria-current", "false");
+      }
       row.classList.add("active");
+      b.setAttribute("aria-current", "true");
       details(r);
       if (matchMedia("(max-width:680px)").matches)
         document.querySelector(".inspector").scrollIntoView({ block: "start" });
