@@ -7,6 +7,8 @@ const assets = new Map([
   ["/", "index.html"],
   ["/index.html", "index.html"],
   ["/styles.css", "styles.css"],
+  ["/assets/rainline-hero.jpg", "assets/rainline-hero.jpg"],
+  ["/assets/rainline-loop.webp", "assets/rainline-loop.webp"],
   ["/mark.svg", "mark.svg"],
   ...["core", "demo", "app"].map((name) => [
     "/src/" + name + ".mjs",
@@ -14,6 +16,8 @@ const assets = new Map([
   ]),
 ]);
 const types = {
+  jpg: "image/jpeg",
+  webp: "image/webp",
   mjs: "text/javascript; charset=utf-8",
   css: "text/css; charset=utf-8",
   svg: "image/svg+xml",

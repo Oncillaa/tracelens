@@ -1,4 +1,4 @@
-![TraceLens — Oncilla Digital Archive, illustrative cover](docs/brand/cover.jpg)
+![TraceLens · ONCILLA Night Lab](docs/brand/cover.jpg)
 
 **[Рабочее приложение в браузере](https://oncillaa.github.io/tracelens/index.html)** · **[Скачать релиз v1.0.0](https://github.com/Oncillaa/tracelens/releases/tag/v1.0.0)** · [Автоматические тесты](https://github.com/Oncillaa/tracelens/actions/workflows/test.yml)
 
